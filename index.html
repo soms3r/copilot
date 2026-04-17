@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paste Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Paste Site</h1>
+        <form id="entry-form">
+            <textarea id="content" placeholder="Write your content here..." required></textarea>
+            <input type="text" id="link" placeholder="Optional Link">
+            <button type="submit">Submit</button>
+        </form>
+        <div id="entries">
+            <h2>Entries</h2>
+            <ul id="entry-list"></ul>
+        </div>
+    </div>
+    <script>
+        let entries = [];
+        document.getElementById('entry-form').onsubmit = function(event) {
+            event.preventDefault();
+            const content = document.getElementById('content').value;
+            const link = document.getElementById('link').value;
+            const id = new Date().getTime();
+            entries.push({id, content, link});
+            displayEntries();
+            this.reset();
+        };
+        function displayEntries() {
+            const entryList = document.getElementById('entry-list');
+            entryList.innerHTML = '';
+            entries.forEach(entry => {
+                const listItem = document.createElement('li');
+                listItem.textContent = entry.content;
+                if (entry.link) {
+                    const anchor = document.createElement('a');
+                    anchor.href = entry.link;
+                    anchor.textContent = ' [Link]';
+                    anchor.target = '_blank';
+                    listItem.appendChild(anchor);
+                }
+                listItem.dataset.id = entry.id;
+                entryList.appendChild(listItem);
+            });
+        }
+    </script>
+</body>
+</html>
